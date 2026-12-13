@@ -61,11 +61,21 @@
             color: #ffffff;
             text-decoration: none;
             letter-spacing: 0.02em;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-right: 1rem;
         }
 
         .nav-links {
             display: flex;
             gap: 0;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nav-links::-webkit-scrollbar {
+            display: none;
         }
 
         .nav-links a {
@@ -73,7 +83,8 @@
             text-decoration: none;
             font-size: 0.82rem;
             font-weight: 400;
-            padding: 0.85rem 0.75rem;
+            padding: 0.85rem 0.6rem;
+            white-space: nowrap;
             transition: all 0.2s ease;
             border-bottom: 3px solid transparent;
         }
@@ -507,9 +518,13 @@
                 gap: 0.1rem;
             }
 
+            .nav-inner {
+                padding: 0 1rem;
+            }
+
             .nav-links a {
                 font-size: 0.78rem;
-                padding: 0.8rem 0.6rem;
+                padding: 0.8rem 0.5rem;
             }
 
             .nav-name {
@@ -530,12 +545,13 @@
         <a href="#" class="nav-name">Hyunwoo Seo</a>
         <div class="nav-links">
             <a href="#about">Home</a>
-            <a href="#research">Research Interests</a>
+            <a href="#research">Research</a>
             <a href="#publications">Publications</a>
+            <a href="#awards">Awards</a>
             <a href="#experience">Experience</a>
             <a href="#education">Education</a>
             <a href="#projects">Fellowships</a>
-            <a href="#talks">Talks &amp; Lectures</a>
+            <a href="#talks">Talks</a>
         </div>
     </div>
 </nav>
@@ -576,17 +592,26 @@
         <h2 class="section-title">Research Interests</h2>
         <div class="section-content">
             <div class="research-area">
-                <h3>Time Series Self-Supervised Learning</h3>
-                <p>Developing self-supervised learning methods tailored to the unique characteristics of time series data.</p>
-            </div>
-            <div class="research-area">
                 <h3>Time Series Foundation Model (TSFM)</h3>
-                <p>Developing domain-specific and general time series foundation models.</p>
-                <p>Developing TSFM adaptation methods for industrial applications.</p>
+                <p>Developing domain-specific and general-purpose TSFMs.</p>
+                <p>Developing TSFM adaptation methods that equip pretrained TSFMs with properties missing from pretraining (e.g., cross-channel dependency), under specific settings (e.g., frozen backbones, extremely high-frequency data).</p>
             </div>
             <div class="research-area">
-                <h3>Time Series Forecasting</h3>
-                <p>Designing efficient time series forecasting model with low complexity and enhanced interpretability.</p>
+                <h3>Time Series Self-Supervised Learning</h3>
+                <p>Developing time series self-supervised learning methods with inductive biases tailored to time series.</p>
+            </div>
+            <div class="research-area">
+                <h3>Time Series Reasoning</h3>
+                <p>Integrating LLM reasoning with TSFMs to ground external context (e.g., text and events) in multichannel observations for downstream tasks.</p>
+                <p>Analyzing time series language models to understand how temporal and textual information are aligned.</p>
+            </div>
+            <div class="research-area">
+                <h3>Agentic Framework for Time Series Analysis</h3>
+                <p>Building LLM-based agentic frameworks that orchestrate numerical tools and TSFMs for end-to-end time series analysis in industry and healthcare.</p>
+            </div>
+            <div class="research-area">
+                <h3>Biosignal Foundation Models and Applications (EEG, ECG, EMG)</h3>
+                <p>Designing domain-specific pretext tasks, foundation models, and adaptation methods for biological signals.</p>
             </div>
         </div>
     </section>
@@ -614,6 +639,16 @@
 
                 <div class="pub-item">
                     <div class="pub-title">
+                        NERVE: Noise- and Variability-Robust EEG Foundation Model with Latent Spatial Routing
+                        <span class="pub-badge badge-first">First Author</span>
+                        <span class="pub-badge badge-review">Under Review</span>
+                    </div>
+                    <div class="pub-authors"><span class="me">H. Seo</span>, B. So, J. Kim, S. Jin, M. Kim, Y. Song, W. Yeo, and C. Lim</div>
+                    <div class="pub-venue">Knowledge-Based Systems (KBS), Under Review</div>
+                </div>
+
+                <div class="pub-item">
+                    <div class="pub-title">
                         PRADA: Phase- and Rhythm-Aware Adaptation of Time Series Foundation Models for ECG
                         <span class="pub-badge badge-first">First Author</span>
                         <span class="pub-badge badge-review">Under Review</span>
@@ -627,7 +662,7 @@
                         An All-in-One Wearable Platform Offers a Continuous Assessment and Early Diagnosis of Acute Kidney Injury for Outdoor Workers
                         <span class="pub-badge badge-cofirst">Co-first Author</span>
                     </div>
-                    <div class="pub-authors">H. Yi, R. Chicas, <span class="me">H. Seo</span>, Y. Liu, H. Kim, T. Kang, S. Ban, J. Lee, K. Kim, C. Lim, L. Xiong, V. Hertzberg, and W. Yeo</div>
+                    <div class="pub-authors">H. Yi, R. Chicas, <span class="me">H. Seo</span>, Y. Liu, S. Ban, H. Kim, T. Kang, J. Lee, K. Kim, E. Ruiz, J. Sands, C. Lim, L. Xiong, V. Hertzberg, and W. Yeo</div>
                     <div class="pub-venue">Nature Communications, 2026</div>
                 </div>
                 
@@ -735,6 +770,20 @@
         </div>
     </section>
 
+    <!-- Honors & Awards -->
+    <section id="awards">
+        <h2 class="section-title">Honors &amp; Awards</h2>
+        <div class="section-content">
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="timeline-title">Excellence Award, Doctoral Dissertation Competition</span>
+                    <span class="timeline-date">2026</span>
+                </div>
+                <div class="timeline-subtitle">Korean Institute of Industrial Engineers (KIIE)</div>
+            </div>
+        </div>
+    </section>
+
     <!-- Experience -->
     <section id="experience">
         <h2 class="section-title">Experience</h2>
@@ -822,7 +871,7 @@
                     Development of Masked Time-Series Modeling Framework Addressing Spatio-Temporal Dependencies in Multivariate Time Series with Insufficient Labels
                     <span class="fellowship-tag">NRF Predoctoral Fellowship</span>
                 </div>
-                <div class="project-meta">Principal Investigator · Aug 2024 – Present</div>
+                <div class="project-meta">Principal Investigator · Aug 2024 – Aug 2025</div>
             </div>
 
             <div class="project-item">
